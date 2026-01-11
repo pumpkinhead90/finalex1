@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./medicalRecords_db.db"
+}
+
+model MedicalRecord {
+  id        String   @id @default(uuid())
+  doctor_id String
+  patient_id String
+  date      DateTime
+  diagnosis String
+  treatment String
+
+  @@map("medical_records")
+}

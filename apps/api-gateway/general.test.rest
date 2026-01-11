@@ -1,0 +1,103 @@
+### Variables
+@baseUrl = http://localhost:3000
+
+### PATIENTS - RF-P1: Registrar un paciente
+POST {{baseUrl}}/patients
+Content-Type: application/json
+
+{
+  "dni": "78451236",
+  "full_name": "María López Sánchez",
+  "sex": "F",
+  "email": "maria.lopez@gmail.com"
+}
+
+### PATIENTS - RF-P2: Consultar paciente por ID
+GET {{baseUrl}}/patients/{{patientId}}
+
+### PATIENTS - RF-P3: Listar pacientes
+GET {{baseUrl}}/patients
+
+### PATIENTS - RF-P4: Actualizar datos del paciente
+PUT {{baseUrl}}/patients/{{patientId}}
+Content-Type: application/json
+
+{
+  "full_name": "María López Sánchez Updated",
+  "email": "maria.lopez.updated@gmail.com"
+}
+
+### PATIENTS - RF-P5: Desactivar paciente
+DELETE {{baseUrl}}/patients/{{patientId}}
+
+### DOCTORS - RF-D1: Registrar un doctor
+POST {{baseUrl}}/doctors
+Content-Type: application/json
+
+{
+  "dni": "45678912",
+  "full_name": "Dr. Carlos Mendoza Ruiz",
+  "specialty": "Cardiología",
+  "email": "cmendoza@hospital.com"
+}
+
+### DOCTORS - RF-D2: Consultar doctor por ID
+GET {{baseUrl}}/doctors/{{doctorId}}
+
+### DOCTORS - RF-D3: Listar doctores por especialidad
+GET {{baseUrl}}/doctors?specialty=Cardiología
+
+### DOCTORS - RF-D4: Actualizar información del doctor
+PUT {{baseUrl}}/doctors/{{doctorId}}
+Content-Type: application/json
+
+{
+  "full_name": "Dr. Carlos Mendoza Ruiz Updated",
+  "specialty": "Cardiología Avanzada"
+}
+
+### DOCTORS - RF-D5: Desactivar doctor
+DELETE {{baseUrl}}/doctors/{{doctorId}}
+
+### APPOINTMENTS - RF-A1: Crear una cita médica
+POST {{baseUrl}}/appointments
+Content-Type: application/json
+
+{
+  "patient_id": "7b2f3c4e-9b8f-4c12-a1d2-91f0d8c6e123",
+  "doctor_id": "9f2c8a1e-6b4d-4c22-9f10-8c1e45a9d321",
+  "date": "2026-08-05T10:00:00.000Z",
+  "specialty": "Cardiología"
+}
+
+### APPOINTMENTS - RF-A4: Consultar citas por paciente
+GET {{baseUrl}}/appointments/patient/{{patientId}}
+
+### APPOINTMENTS - RF-A5: Consultar citas por fecha
+GET {{baseUrl}}/appointments/date?date=2026-08-05
+
+### APPOINTMENTS - RF-A6: Cancelar una cita
+PUT {{baseUrl}}/appointments/{{appointmentId}}/cancel
+
+### APPOINTMENTS - RF-A7: Reprogramar una cita
+PUT {{baseUrl}}/appointments/{{appointmentId}}/reschedule
+Content-Type: application/json
+
+{
+  "date": "2026-08-10T14:00:00.000Z"
+}
+
+### MEDICAL RECORDS - RF-M1: Registrar un nuevo diagnóstico/tratamiento
+POST {{baseUrl}}/medical-records
+Content-Type: application/json
+
+{
+  "doctor_id": "9f2c8a1e-6b4d-4c22-9f10-8c1e45a9d321",
+  "patient_id": "7b2f3c4e-9b8f-4c12-a1d2-91f0d8c6e123",
+  "date": "2026-08-05",
+  "diagnosis": "Hipertensión arterial en etapa inicial",
+  "treatment": "Dieta baja en sodio y control médico mensual"
+}
+
+### MEDICAL RECORDS - RF-M3: Consultar el historial clínico completo de un paciente
+GET {{baseUrl}}/medical-records/patient/{{patientId}}

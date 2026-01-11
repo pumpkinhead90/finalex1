@@ -1,0 +1,23 @@
+{
+  "name": "hospital-microservices",
+  "version": "1.0.0",
+  "description": "Sistema de microservicios para gestión hospitalaria",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "start:patients": "npm run start:dev --workspace=apps/patients-ms",
+    "start:doctors": "npm run start:dev --workspace=apps/doctors-ms",
+    "start:appointments": "npm run start:dev --workspace=apps/appointments-ms",
+    "start:medical-records": "npm run start:dev --workspace=apps/medical-records-ms",
+    "start:gateway": "npm run start:dev --workspace=apps/api-gateway",
+    "start:all": "concurrently \"npm run start:patients\" \"npm run start:doctors\" \"npm run start:appointments\" \"npm run start:medical-records\" \"npm run start:gateway\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  }
+}
